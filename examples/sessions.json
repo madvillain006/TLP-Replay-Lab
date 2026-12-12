@@ -1,0 +1,233 @@
+[
+  {
+    "date": "2026-12-07",
+    "candidates": [
+      {
+        "decision_id": "A1",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-07T15:00:00Z",
+        "exit_ts_utc": "2026-12-07T15:04:00Z",
+        "symbol": "AAA",
+        "contract": "AAA-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": -7,
+        "slip_pnl_usd": -8
+      },
+      {
+        "decision_id": "A2",
+        "action_state": "RANKED_BACKUP_SETUP",
+        "ts_utc": "2026-12-07T15:00:00Z",
+        "exit_ts_utc": "2026-12-07T15:04:00Z",
+        "symbol": "QQQ",
+        "contract": "QQQ-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 10,
+        "slip_pnl_usd": 9
+      }
+    ],
+    "exits": [
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": -8
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "candidates": [
+      {
+        "decision_id": "B1",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-08T15:01:00Z",
+        "exit_ts_utc": "2026-12-08T15:04:00Z",
+        "symbol": "AAA",
+        "contract": "AAA-01",
+        "lane": "A",
+        "et_hhmm": "10:01",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 7,
+        "slip_pnl_usd": 6
+      },
+      {
+        "decision_id": "B2",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-08T15:02:00Z",
+        "exit_ts_utc": "2026-12-08T15:05:00Z",
+        "symbol": "BBB",
+        "contract": "BBB-01",
+        "lane": "A",
+        "et_hhmm": "10:02",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 13,
+        "slip_pnl_usd": 12
+      }
+    ],
+    "exits": [
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": 0
+      },
+      {
+        "contract": "BBB-01",
+        "mode": "synthetic",
+        "pnl_usd": 4
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "candidates": [
+      {
+        "decision_id": "C1",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-09T15:00:00Z",
+        "exit_ts_utc": "2026-12-09T15:04:00Z",
+        "symbol": "AAA",
+        "contract": "AAA-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": -4,
+        "slip_pnl_usd": -5
+      },
+      {
+        "decision_id": "C2",
+        "action_state": "RANKED_BACKUP_SETUP",
+        "ts_utc": "2026-12-09T15:00:00Z",
+        "exit_ts_utc": "2026-12-09T15:04:00Z",
+        "symbol": "QQQ",
+        "contract": "QQQ-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 9,
+        "slip_pnl_usd": 8
+      }
+    ],
+    "exits": [
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": -5
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "candidates": [
+      {
+        "decision_id": "D1",
+        "action_state": "RANKED_BACKUP_SETUP",
+        "ts_utc": "2026-12-10T15:00:11Z",
+        "exit_ts_utc": "2026-12-10T15:04:00Z",
+        "symbol": "QQQ",
+        "contract": "QQQ-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 21,
+        "slip_pnl_usd": 20
+      },
+      {
+        "decision_id": "D2",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-10T15:00:32Z",
+        "exit_ts_utc": "2026-12-10T15:04:00Z",
+        "symbol": "AAA",
+        "contract": "AAA-01",
+        "lane": "A",
+        "et_hhmm": "10:00",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 8,
+        "slip_pnl_usd": 7
+      },
+      {
+        "decision_id": "D3",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-10T15:03:00Z",
+        "exit_ts_utc": "2026-12-10T15:06:00Z",
+        "symbol": "BBB",
+        "contract": "BBB-01",
+        "lane": "A",
+        "et_hhmm": "10:03",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 15,
+        "slip_pnl_usd": 14
+      },
+      {
+        "decision_id": "D4",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-10T15:04:01Z",
+        "exit_ts_utc": "2026-12-10T15:05:00Z",
+        "symbol": "CCC",
+        "contract": "CCC-01",
+        "lane": "A",
+        "et_hhmm": "10:04",
+        "orderflow_score": 0,
+        "raw_pnl_usd": -2,
+        "slip_pnl_usd": -3
+      }
+    ],
+    "exits": [
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": 5
+      },
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": 1
+      },
+      {
+        "contract": "CCC-01",
+        "mode": "synthetic",
+        "pnl_usd": -3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "candidates": [
+      {
+        "decision_id": "E1",
+        "action_state": "TAKEN_SETUP",
+        "ts_utc": "2026-12-11T15:01:00Z",
+        "exit_ts_utc": "2026-12-11T15:03:00Z",
+        "symbol": "AAA",
+        "contract": "AAA-01",
+        "lane": "A",
+        "et_hhmm": "10:01",
+        "orderflow_score": 0,
+        "raw_pnl_usd": 9,
+        "slip_pnl_usd": 8
+      },
+      {
+        "decision_id": "E2",
+        "action_state": "RANKED_BACKUP_SETUP",
+        "ts_utc": "2026-12-11T15:01:00Z",
+        "exit_ts_utc": "2026-12-11T15:03:00Z",
+        "symbol": "QQQ",
+        "contract": "QQQ-01",
+        "lane": "A",
+        "et_hhmm": "10:01",
+        "orderflow_score": 0.46,
+        "raw_pnl_usd": -3,
+        "slip_pnl_usd": -4
+      }
+    ],
+    "exits": [
+      {
+        "contract": "AAA-01",
+        "mode": "synthetic",
+        "pnl_usd": 8
+      }
+    ]
+  }
+]

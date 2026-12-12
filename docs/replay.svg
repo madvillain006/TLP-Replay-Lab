@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 330" role="img" aria-labelledby="title desc">
+  <title id="title">Replay of four synthetic decisions with a single open slot</title>
+  <desc id="desc">D1 is an unconfirmed backup. D2 takes the slot twenty-one seconds later and holds it through D3. D4 enters one second after the exit.</desc>
+  <rect width="1040" height="330" rx="18" fill="#101c30"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="42" y="45" fill="#75e8cc" font-size="15" font-weight="700" letter-spacing="2.4">THE LUKE PROJECT  /  REPLAY LAB</text>
+    <text x="996" y="45" text-anchor="end" fill="#c0cfe3" font-size="15" letter-spacing="1.4">SYNTHETIC SESSION   ·   UTC</text>
+    <text x="42" y="92" font-size="32" font-weight="700" fill="#f9fbff">Four candidates. One open slot.</text>
+    <path d="M42 173 H998" stroke="#475974" stroke-width="3"/>
+    <path d="M328 173 H800" stroke="#4ad8b2" stroke-width="10" stroke-linecap="round"/>
+    <path d="M848 173 H994" stroke="#4ad8b2" stroke-width="10" stroke-linecap="round"/>
+    <path d="M800 157 V189" stroke="#9ff5df" stroke-width="3"/>
+    <g font-family="Consolas,monospace" font-size="18" fill="#cddcf2" text-anchor="middle">
+      <text x="106" y="143">15:00:11</text><text x="328" y="143">15:00:32</text>
+      <text x="588" y="143">15:03:00</text><text x="883" y="143">15:04:01</text>
+    </g>
+    <g stroke-width="4" fill="#101c30">
+      <circle cx="106" cy="173" r="10" stroke="#e8b86d"/>
+      <circle cx="328" cy="173" r="10" stroke="#75e8cc"/>
+      <circle cx="588" cy="173" r="10" stroke="#e8b86d"/>
+      <circle cx="883" cy="173" r="10" stroke="#75e8cc"/>
+    </g>
+    <g font-size="21" font-weight="600" text-anchor="middle">
+      <text x="106" y="222" fill="#ffcf83">D1 · Skip</text><text x="328" y="222" fill="#75e8cc">D2 · Select</text>
+      <text x="588" y="222" fill="#ffcf83">D3 · Skip</text><text x="883" y="222" fill="#75e8cc">D4 · Select</text>
+    </g>
+    <g font-size="17" text-anchor="middle" fill="#cddcf2">
+      <text x="106" y="250">Backup only</text><text x="328" y="250">Confirmed pick</text>
+      <text x="588" y="250">Slot occupied</text><text x="883" y="250">Slot free again</text>
+    </g>
+    <path d="M42 276 H998" stroke="#364961"/>
+    <text x="42" y="306" fill="#c0cfe3" font-size="16">D2 exits at 15:04:00. The next eligible second is 15:04:01.</text>
+    <text x="998" y="306" text-anchor="end" fill="#c0cfe3" font-size="14">Event order · spacing illustrative</text>
+  </g>
+</svg>

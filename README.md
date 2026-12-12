@@ -1,10 +1,29 @@
-# TLP Replay Lab
+# The Luke Project · Trading Bot Decision Engine
 
-**Can an offline replay choose a trade the scanner never confirmed?** An earlier version of The Luke Project could. A backup arrived first, took the only available slot and blocked the actual selection. This repository isolates the fix and makes it possible to reproduce the failure with four invented events.
+I'm building **The Luke Project (TLP)**, a Python options trading bot. Its decision engine decides which candidate to take, when to skip a signal and when an existing position blocks another entry. **Replay Lab** runs the selection logic offline so you can inspect those decisions without a brokerage account.
+
+[Run the demo](#run-it-locally) · [Read the engine](src/walk_forward_learner.py#L253) · [See the five-session report](examples/report.md) · [Explore the design](docs/design.md)
+
+## When should a backup be allowed to win?
+
+A scanner can rank a backup before confirming a trade. An earlier replay treated that backup as permission to enter. It took the only open slot and blocked the confirmed pick 21 seconds later.
 
 ![D1 is a backup and gets skipped. D2 fills the slot, D3 arrives too early and D4 gets in after D2 exits.](docs/replay.svg)
 
-[View the generated report](examples/report.md) · [Inspect the fixture](examples/sessions.json) · [Read the design notes](docs/design.md)
+The [four-event regression](tests/test_replay.py#L31) captures the rule. A backup can compete only if the scanner confirms a candidate **at that timestamp**. The earlier replay showed +$17 on these invented events. The corrected version shows +$4. I care about the difference because the extra $13 came from a trade that was never confirmed.
+
+## How the engine makes a decision
+
+The baseline follows the scanner's confirmed choice. The challenger learns from earlier sessions and can rank an eligible backup higher. Both policies enforce one open position at a time.
+
+On the fifth synthetic day, the scanner confirms E1 and ranks E2 as a backup at the same instant. The challenger adds the base rank, order flow score and two adjustments learned from the first four days.
+
+| Candidate | Base rank | Order flow | Group adjustment | Source adjustment | Score | Simulated result |
+|---|---:|---:|---:|---:|---:|---:|
+| E1 · confirmed | 1.00 | 0.00 | +0.0484 | +0.0909 | 1.1393 | +$8 |
+| E2 · backup | 0.50 | 0.46 | +0.0987 | +0.0909 | **1.1496** | −$4 |
+
+The challenger picks E2 by 0.0103 points and does worse. The last column is used to evaluate the decision after selection. [The time-ordering test](tests/test_replay.py#L74) changes the final day's outcomes and checks that the picks stay the same.
 
 ## Run it locally
 
@@ -31,14 +50,10 @@ Both policies should select **D2 and D4**. The first position closes in two part
 
 A report that compares totals alone would hide the source of that one-dollar difference. Grouping by contract shows exactly where to investigate. A missing entry appears as a dash so an unmatched record stays distinct from a flat exit.
 
-## How to review the fix
+## What the demo covers
 
-1. Open [the focused regression](tests/test_replay.py) and find `test_backup_does_not_block_confirmed_pick`. The backup carries a larger simulated payoff. That information must never determine whether it gets selected.
-2. In [the evaluator](src/walk_forward_learner.py), follow `_evaluate_day_under_policy`. A backup can compete for a slot only when a leader was confirmed at that same timestamp.
-3. Run the [five-session report](examples/report.md). On the last day, the challenger selects E2 instead of E1 and loses four synthetic dollars while the baseline gains eight. The comparison exposes a worse decision even though both policies pass the timing checks.
+The [session runner](scripts/review_sessions.py) reads [five invented sessions](examples/sessions.json), fits the challenger on earlier days and sends both policies through the [same evaluator](src/walk_forward_learner.py). The [ledger summary](src/session_review.py) counts each partial exit separately. The [test suite](tests/test_replay.py) checks selection, exit timing, accounting and report output.
 
-## Where this fits
+This is the offline decision and replay component of [madvillain006](https://github.com/madvillain006)'s ongoing options trading bot. It includes the December 2026 changes to candidate selection and exit timing. The full bot's scanner, private feeds, account connections and order routing stay outside this repository.
 
-This is the offline replay and reconciliation portion of **The Luke Project**, an ongoing project by [madvillain006](https://github.com/madvillain006). It includes the December 2026 working changes to candidate selection, scenario-specific exit timing and ledger accounting. The portfolio version replaces the private storage adapters with a small, inspectable JSON file. It has no order routing, account integration or feed capture.
-
-The fixtures test software behavior. They cannot establish trading performance or resolve discrepancies in historical sessions with missing evidence. The next step is to carry source identifiers through every replay so a reviewer can trace an unexplained difference back to the originating event.
+The examples demonstrate software behavior. They provide no evidence of trading profitability. Next I want to carry a source identifier from every scanner event through the replay so I can trace unexplained mismatches.

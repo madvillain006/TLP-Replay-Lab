@@ -23,7 +23,7 @@ Each partial exit counts as a trade. A dash means no matching record. The differ
 | Contract | Booked exits $ | Booked $ | Baseline $ | Difference $ |
 |---|---|---:|---:|---:|
 | AAA-01 | -8.00 | -8.00 | -8.00 | +0.00 |
-| **Total** | **1 trades** | **-8.00** | **-8.00** | **+0.00** |
+| **Total** | **1 trade** | **-8.00** | **-8.00** | **+0.00** |
 
 ### 2026-12-08
 
@@ -38,7 +38,7 @@ Each partial exit counts as a trade. A dash means no matching record. The differ
 | Contract | Booked exits $ | Booked $ | Baseline $ | Difference $ |
 |---|---|---:|---:|---:|
 | AAA-01 | -5.00 | -5.00 | -5.00 | +0.00 |
-| **Total** | **1 trades** | **-5.00** | **-5.00** | **+0.00** |
+| **Total** | **1 trade** | **-5.00** | **-5.00** | **+0.00** |
 
 ### 2026-12-10
 
@@ -53,4 +53,4 @@ Each partial exit counts as a trade. A dash means no matching record. The differ
 | Contract | Booked exits $ | Booked $ | Baseline $ | Difference $ |
 |---|---|---:|---:|---:|
 | AAA-01 | +8.00 | +8.00 | +8.00 | +0.00 |
-| **Total** | **1 trades** | **+8.00** | **+8.00** | **+0.00** |
+| **Total** | **1 trade** | **+8.00** | **+8.00** | **+0.00** |

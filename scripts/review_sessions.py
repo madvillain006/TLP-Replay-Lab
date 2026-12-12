@@ -107,7 +107,8 @@ def report(root, start, end):
             replay = dollars(simulated[key]) if key in simulated else "—"
             detail.append(f"| {key} | {fills or '—'} | {booked} | {replay} | "
                           f"{actual[key]-simulated[key]:+.2f} |")
-        detail.append(f"| **Total** | **{b['trades']} trades** | **{b['realized']:+.2f}** | "
+        unit = "trade" if b["trades"] == 1 else "trades"
+        detail.append(f"| **Total** | **{b['trades']} {unit}** | **{b['realized']:+.2f}** | "
                       f"**{slip:+.2f}** | **{b['realized']-slip:+.2f}** |")
     ev = validation_evidence(days)
     lines.extend(["", "## Sensitivity", "",
